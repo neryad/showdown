@@ -3,6 +3,9 @@ signal restart_requested
 var is_ready_to_restart
 func _ready():
 	$Timer.start(randf_range(3,7))
+	# CONECTAR SEÑALES: cuando los cowboys disparan, llamar a resolve_duel
+	$Cowboy.shot_gun.connect(resolve_duel)
+	$Cowboy2.shot_gun.connect(resolve_duel)
 	
 func _process(delta):
 	if is_ready_to_restart and Input.is_action_just_pressed("restart"):
